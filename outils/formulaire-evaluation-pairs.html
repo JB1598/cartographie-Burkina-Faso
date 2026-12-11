@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Évaluation entre pairs — Groupe de travail (7 étudiants)</title>
+<style>
+  :root {
+    --bg: #f4f6f8; --card: #ffffff; --ink: #1c2733; --muted: #5b6b7a;
+    --accent: #2456a6; --ok: #1e7d46; --err: #c0392b; --line: #d9e0e7;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, Arial, sans-serif; background: var(--bg); color: var(--ink); }
+  header { background: var(--accent); color: #fff; padding: 18px 24px; }
+  header h1 { margin: 0; font-size: 1.25rem; }
+  header p { margin: 4px 0 0; font-size: .9rem; opacity: .9; }
+  main { max-width: 980px; margin: 0 auto; padding: 20px 16px 60px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; margin-bottom: 20px; }
+  h2 { margin-top: 0; font-size: 1.05rem; color: var(--accent); }
+  .names-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+  .names-grid label { font-size: .8rem; color: var(--muted); display: block; margin-bottom: 3px; }
+  input[type=text], select { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; font-size: .95rem; }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; font-size: .92rem; }
+  th { background: #eef2f7; }
+  .rate-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px dashed var(--line); }
+  .rate-row:last-child { border-bottom: none; }
+  .rate-row .who { flex: 1; }
+  .rate-row select { width: 110px; }
+  .totals { display: flex; gap: 18px; flex-wrap: wrap; margin: 12px 0; font-size: .95rem; }
+  .totals .chip { padding: 6px 12px; border-radius: 20px; background: #eef2f7; border: 1px solid var(--line); }
+  .chip.valid { background: #e5f4ec; border-color: #bfe3cf; color: var(--ok); }
+  .chip.invalid { background: #fdecea; border-color: #f3c1bb; color: var(--err); }
+  .msg { font-size: .9rem; margin-top: 8px; min-height: 1.2em; }
+  .msg.err { color: var(--err); } .msg.ok { color: var(--ok); }
+  button { cursor: pointer; border: none; border-radius: 6px; padding: 9px 16px; font-size: .95rem; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-secondary { background: #e8edf3; color: var(--ink); border: 1px solid var(--line); }
+  .btn-danger { background: #fdecea; color: var(--err); border: 1px solid #f3c1bb; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  .badge { display: inline-block; padding: 2px 9px; border-radius: 12px; font-size: .78rem; background: #e5f4ec; color: var(--ok); }
+  .badge.pending { background: #fdf3e0; color: #a06a00; }
+  .note { font-size: .82rem; color: var(--muted); }
+  @media print { .actions, .no-print { display: none; } body { background: #fff; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Évaluation entre pairs — Groupe de travail</h1>
+  <p>7 étudiants · chaque étudiant attribue un total de <strong>+2</strong> et de <strong>−2</strong> aux 6 autres (le reste en 0). Évaluations nominatives.</p>
+</header>
+<main>
+
+  <section>
+    <h2>1. Noms des 7 étudiants</h2>
+    <div class="names-grid" id="namesGrid"></div>
+    <p class="note">Modifiez les noms si besoin (les évaluations enregistrées sont conservées).</p>
+  </section>
+
+  <section class="no-print">
+    <h2>2. Saisie d'une évaluation</h2>
+    <label for="evaluator" style="font-size:.9rem;color:var(--muted)">Qui évalue ?</label>
+    <select id="evaluator" style="max-width:320px"></select>
+    <div id="rateList" style="margin-top:12px"></div>
+    <div class="totals">
+      <span class="chip" id="chipPos">Total positifs : 0 (objectif +2)</span>
+      <span class="chip" id="chipNeg">Total négatifs : 0 (objectif −2)</span>
+    </div>
+    <div class="msg" id="formMsg"></div>
+    <div class="actions">
+      <button class="btn-primary" id="saveBtn">Enregistrer cette évaluation</button>
+      <button class="btn-secondary" id="resetFormBtn">Réinitialiser le formulaire</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Évaluations enregistrées &amp; récapitulatif</h2>
+    <table id="summaryTable">
+      <thead><tr><th>Évaluateur</th><th>État</th><th>Détail des notes attribuées</th><th class="no-print">Action</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <h2 style="margin-top:22px">Notes finales reçues</h2>
+    <table id="finalTable">
+      <thead><tr><th>Étudiant</th><th>Note reçue (total)</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="note">Contrôle d'intégrité : la somme de toutes les notes finales doit être 0. <span id="integrity"></span></p>
+    <div class="actions no-print">
+      <button class="btn-primary" id="csvBtn">Télécharger le CSV complet</button>
+      <button class="btn-secondary" id="copyBtn">Copier le récapitulatif texte</button>
+      <button class="btn-secondary" id="printBtn">Imprimer</button>
+      <button class="btn-danger" id="clearBtn">Tout effacer</button>
+    </div>
+  </section>
+
+</main>
+<script>
+(function () {
+  var N = 7;
+  var OPTIONS = [-2, -1, 0, 1, 2];
+  var results = {}; // index evaluateur -> { targetIndex: score }
+  var names = [];
+  for (var i = 0; i < N; i++) names.push("Étudiant " + (i + 1));
+
+  var namesGrid = document.getElementById("namesGrid");
+  var evaluatorSel = document.getElementById("evaluator");
+  var rateList = document.getElementById("rateList");
+  var chipPos = document.getElementById("chipPos");
+  var chipNeg = document.getElementById("chipNeg");
+  var formMsg = document.getElementById("formMsg");
+
+  function buildNames() {
+    namesGrid.innerHTML = "";
+    names.forEach(function (n, i) {
+      var wrap = document.createElement("div");
+      var lab = document.createElement("label");
+      lab.textContent = "Étudiant " + (i + 1);
+      var inp = document.createElement("input");
+      inp.type = "text"; inp.value = n;
+      inp.addEventListener("input", function () { names[i] = inp.value || ("Étudiant " + (i + 1)); renderAll(); });
+      wrap.appendChild(lab); wrap.appendChild(inp);
+      namesGrid.appendChild(wrap);
+    });
+  }
+
+  function buildEvaluatorSelect() {
+    var cur = evaluatorSel.value;
+    evaluatorSel.innerHTML = "";
+    names.forEach(function (n, i) {
+      var o = document.createElement("option");
+      o.value = i; o.textContent = n + (results[i] ? " (déjà évalué)" : "");
+      evaluatorSel.appendChild(o);
+    });
+    if (cur !== "" && names[cur]) evaluatorSel.value = cur;
+    buildRateList();
+  }
+
+  function buildRateList() {
+    var ev = parseInt(evaluatorSel.value, 10);
+    rateList.innerHTML = "";
+    var saved = results[ev] || {};
+    names.forEach(function (n, i) {
+      if (i === ev) return;
+      var row = document.createElement("div");
+      row.className = "rate-row";
+      var who = document.createElement("span");
+      who.className = "who"; who.textContent = n;
+      var sel = document.createElement("select");
+      OPTIONS.forEach(function (v) {
+        var o = document.createElement("option");
+        o.value = v; o.textContent = (v > 0 ? "+" : "") + v;
+        if ((saved[i] || 0) === v) o.selected = true;
+        sel.appendChild(o);
+      });
+      sel.addEventListener("change", updateTotals);
+      row.appendChild(who); row.appendChild(sel);
+      rateList.appendChild(row);
+    });
+    updateTotals();
+  }
+
+  function currentScores() {
+    var out = [];
+    rateList.querySelectorAll("select").forEach(function (s) { out.push(parseInt(s.value, 10)); });
+    return out;
+  }
+
+  function updateTotals() {
+    var sc = currentScores();
+    var pos = sc.filter(function (v) { return v > 0; }).reduce(function (a, b) { return a + b; }, 0);
+    var neg = sc.filter(function (v) { return v < 0; }).reduce(function (a, b) { return a + b; }, 0);
+    chipPos.textContent = "Total positifs : +" + pos + " (objectif +2)";
+    chipNeg.textContent = "Total négatifs : " + neg + " (objectif −2)";
+    chipPos.className = "chip " + (pos === 2 ? "valid" : "invalid");
+    chipNeg.className = "chip " + (neg === -2 ? "valid" : "invalid");
+    formMsg.textContent = ""; formMsg.className = "msg";
+  }
+
+  function save() {
+    var ev = parseInt(evaluatorSel.value, 10);
+    var selects = rateList.querySelectorAll("select");
+    var obj = {}; var k = 0;
+    names.forEach(function (n, i) { if (i !== ev) { obj[i] = parseInt(selects[k].value, 10); k++; } });
+    var pos = 0, neg = 0;
+    Object.keys(obj).forEach(function (t) { var v = obj[t]; if (v > 0) pos += v; else if (v < 0) neg += v; });
+    if (pos !== 2 || neg !== -2) {
+      formMsg.textContent = "Contraintes non respectées : il faut exactement +2 au total en positifs et −2 au total en négatifs.";
+      formMsg.className = "msg err";
+      return;
+    }
+    results[ev] = obj;
+    formMsg.textContent = "Évaluation de « " + names[ev] + " » enregistrée.";
+    formMsg.className = "msg ok";
+    renderAll();
+  }
+
+  function renderSummary() {
+    var tb = document.querySelector("#summaryTable tbody");
+    tb.innerHTML = "";
+    names.forEach(function (n, i) {
+      var tr = document.createElement("tr");
+      var td1 = document.createElement("td"); td1.textContent = n;
+      var td2 = document.createElement("td");
+      if (results[i]) { var b = document.createElement("span"); b.className = "badge"; b.textContent = "OK"; td2.appendChild(b); }
+      else { var b2 = document.createElement("span"); b2.className = "badge pending"; b2.textContent = "en attente"; td2.appendChild(b2); }
+      var td3 = document.createElement("td");
+      if (results[i]) {
+        td3.textContent = Object.keys(results[i]).map(function (t) {
+          var v = results[i][t]; return names[t] + " : " + (v > 0 ? "+" : "") + v;
+        }).join(" · ");
+      } else td3.textContent = "—";
+      var td4 = document.createElement("td"); td4.className = "no-print";
+      if (results[i]) {
+        var del = document.createElement("button"); del.className = "btn-danger"; del.textContent = "Supprimer";
+        del.addEventListener("click", function () { delete results[i]; renderAll(); });
+        td4.appendChild(del);
+      }
+      tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3); tr.appendChild(td4);
+      tb.appendChild(tr);
+    });
+  }
+
+  function renderFinal() {
+    var tb = document.querySelector("#finalTable tbody");
+    tb.innerHTML = "";
+    var total = 0;
+    names.forEach(function (n, i) {
+      var s = 0;
+      Object.keys(results).forEach(function (ev) { if (results[ev][i]) s += results[ev][i]; });
+      total += s;
+      var tr = document.createElement("tr");
+      var td1 = document.createElement("td"); td1.textContent = n;
+      var td2 = document.createElement("td"); td2.textContent = (s > 0 ? "+" : "") + s;
+      tr.appendChild(td1); tr.appendChild(td2);
+      tb.appendChild(tr);
+    });
+    document.getElementById("integrity").textContent = "Somme globale = " + (total > 0 ? "+" : "") + total + (total === 0 ? " ✓" : " ✗ (vérifiez les contraintes)");
+  }
+
+  function renderAll() { buildEvaluatorSelect(); renderSummary(); renderFinal(); }
+
+  function toCSV() {
+    var lines = ["Evaluateur,Evalue,Note"];
+    names.forEach(function (n, i) {
+      if (!results[i]) return;
+      Object.keys(results[i]).forEach(function (t) {
+        lines.push('"' + names[i] + '","' + names[t] + '",' + results[i][t]);
+      });
+    });
+    lines.push("");
+    lines.push("Note finale recue,Etudiant");
+    names.forEach(function (n, i) {
+      var s = 0;
+      Object.keys(results).forEach(function (ev) { if (results[ev][i]) s += results[ev][i]; });
+      lines.push(s + ',"' + n + '"');
+    });
+    return lines.join("\n");
+  }
+
+  document.getElementById("saveBtn").addEventListener("click", save);
+  document.getElementById("resetFormBtn").addEventListener("click", function () { buildRateList(); });
+  evaluatorSel.addEventListener("change", buildRateList);
+  document.getElementById("csvBtn").addEventListener("click", function () {
+    var blob = new Blob(["\uFEFF" + toCSV()], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "evaluations-pairs.csv";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+  document.getElementById("copyBtn").addEventListener("click", function () {
+    var txt = "ÉVALUATIONS ENTRE PAIRS\n\n" + toCSV().split("\n").slice(0, -3).join("\n") +
+      "\n\nNOTES FINALES\n" + toCSV().split("\n").slice(-8).join("\n");
+    navigator.clipboard.writeText(txt).then(function () {
+      formMsg.textContent = "Récapitulatif copié dans le presse-papiers."; formMsg.className = "msg ok";
+    });
+  });
+  document.getElementById("printBtn").addEventListener("click", function () { window.print(); });
+  document.getElementById("clearBtn").addEventListener("click", function () {
+    if (confirm("Effacer toutes les évaluations enregistrées ?")) { results = {}; renderAll(); }
+  });
+
+  buildNames();
+  renderAll();
+})();
+</script>
+</body>
+</html>
