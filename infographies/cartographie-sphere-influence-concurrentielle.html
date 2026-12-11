@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cartographie — La sphère d'influence concurrentielle au Burkina Faso</title>
+<style>
+:root{--bf:#0b7a3d;--ru:#8f1d21;--tu:#c46a10;--cn:#8a6d1a;--ir:#0e7490;--al:#55558a;--bg:#f7f5f0;--ink:#1f2430;--muted:#6b7280;--land:#efece4;--land2:#e6e1d4;--sea:#dfe9ec}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink);padding:40px 20px}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-size:1.4rem;text-align:center;margin-bottom:.3rem}
+.soustitre{text-align:center;color:var(--muted);font-style:italic;margin-bottom:24px;font-size:.95rem}
+svg{width:100%;height:auto;display:block;background:#fff;border:1px solid #ddd;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.country{fill:var(--land);stroke:#b8b2a4;stroke-width:1}
+.country.dim{fill:var(--land2)}
+.sea{fill:var(--sea)}
+.lbl{font:italic 13px Georgia,serif;fill:#5a5548;letter-spacing:.06em}
+.lbl.bflbl{font:bold 14px Georgia,serif;fill:var(--bf);font-style:normal}
+.city{font:11px Georgia,serif;fill:var(--ink)}
+.tagbox{fill:#fff;stroke:#ccc;stroke-width:1}
+.tagtitle{font:bold 12.5px Georgia,serif}
+.tagtxt{font:11px Georgia,serif;fill:#333}
+.note{margin:26px auto 0;font-size:.8rem;color:var(--muted);border-top:1px solid #ccc;padding-top:12px;max-width:1100px}
+.legend{display:flex;justify-content:center;gap:18px;margin-bottom:10px;font-size:.82rem;flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:6px}
+.chip{width:12px;height:12px;border-radius:3px;display:inline-block}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>La sphère d'influence concurrentielle — cartographie des apports extérieurs</h1>
+<p class="soustitre">Qui apporte quoi au Burkina Faso ? La Russie est le partenaire le plus complet mais non exclusif : Turquie, Chine, Iran et Algérie investissent les mêmes secteurs</p>
+<div class="legend">
+<span><i class="chip" style="background:#8f1d21"></i>Russie</span>
+<span><i class="chip" style="background:#c46a10"></i>Turquie</span>
+<span><i class="chip" style="background:#8a6d1a"></i>Chine</span>
+<span><i class="chip" style="background:#0e7490"></i>Iran</span>
+<span><i class="chip" style="background:#55558a"></i>Algérie</span>
+<span>Fond de carte simplifié, tracés indicatifs</span>
+</div>
+<svg viewBox="0 0 1000 640" role="img" aria-label="Carte stylisée de l'Afrique du Nord et de l'Ouest : flèches d'apports convergeant vers le Burkina Faso">
+  <rect class="sea" x="0" y="0" width="1000" height="120"/>
+  <text class="lbl" x="480" y="30" font-size="11" font-style="italic" fill="#7a8a8e">MÉDITERRANÉE</text>
+
+  <!-- ALGÉRIE -->
+  <polygon class="country" points="40,80 300,72 420,88 480,120 500,180 380,240 240,250 120,220 50,160"/>
+  <text class="lbl" x="240" y="160">ALGÉRIE</text>
+  <!-- LIBYE -->
+  <polygon class="country dim" points="500,180 480,120 700,100 760,140 740,220 620,250 505,210"/>
+  <text class="lbl" x="590" y="165" font-size="11">LIBYE</text>
+  <!-- ÉGYPTE -->
+  <polygon class="country dim" points="760,140 900,90 960,120 950,200 860,240 762,220"/>
+  <text class="lbl" x="840" y="170" font-size="11">ÉGYPTE</text>
+  <!-- MAURITANIE -->
+  <polygon class="country dim" points="60,260 220,252 260,330 180,380 80,350"/>
+  <text class="lbl" x="105" y="315" font-size="11">MAURITANIE</text>
+  <!-- MALI -->
+  <polygon class="country" points="240,250 480,240 520,330 430,400 300,380 230,320"/>
+  <text class="lbl" x="350" y="330">MALI</text>
+  <!-- NIGER -->
+  <polygon class="country" points="520,250 620,238 760,260 800,330 700,380 560,352"/>
+  <text class="lbl" x="630" y="310">NIGER</text>
+  <!-- NIGÉRIA -->
+  <polygon class="country dim" points="560,400 660,410 740,440 760,520 660,560 580,500"/>
+  <text class="lbl" x="640" y="480" font-size="11">NIGÉRIA</text>
+  <!-- TCHAD -->
+  <polygon class="country dim" points="800,330 880,300 950,360 900,440 810,420"/>
+  <text class="lbl" x="845" y="375" font-size="11">TCHAD</text>
+
+  <!-- BURKINA -->
+  <polygon points="400,400 480,380 540,430 520,482 450,502 390,462" fill="#cde9d7" stroke="#0b7a3d" stroke-width="2.5"/>
+  <text class="lbl bflbl" x="400" y="445" font-size="13">BURKINA FASO</text>
+  <circle cx="475" cy="468" r="4" fill="#1f2430"/>
+  <text class="city" x="487" y="472">Ouagadougou</text>
+
+  <defs>
+    <marker id="ru" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#8f1d21"/></marker>
+    <marker id="tu" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#c46a10"/></marker>
+    <marker id="cn" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#8a6d1a"/></marker>
+    <marker id="ir" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#0e7490"/></marker>
+    <marker id="al" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#55558a"/></marker>
+  </defs>
+
+  <!-- RUSSIE : flèche entrante depuis le bord haut-droit -->
+  <path d="M 985 8 C 800 60, 620 220, 490 430" fill="none" stroke="#8f1d21" stroke-width="4" marker-end="url(#ru)"/>
+  <text class="tagtitle" x="895" y="22" fill="#8f1d21">RUSSIE</text>
+
+  <!-- TURQUIE : depuis le haut -->
+  <path d="M 700 6 C 660 120, 580 260, 500 400" fill="none" stroke="#c46a10" stroke-width="3" marker-end="url(#tu)"/>
+  <text class="tagtitle" x="710" y="28" fill="#c46a10">TURQUIE</text>
+
+  <!-- CHINE : depuis le bord droit -->
+  <path d="M 995 200 C 900 260, 720 350, 545 425" fill="none" stroke="#8a6d1a" stroke-width="3" marker-end="url(#cn)"/>
+  <text class="tagtitle" x="950" y="195" fill="#8a6d1a">CHINE</text>
+
+  <!-- IRAN : depuis le bord droit, plus bas -->
+  <path d="M 995 380 C 880 420, 700 450, 548 448" fill="none" stroke="#0e7490" stroke-width="3" marker-end="url(#ir)"/>
+  <text class="tagtitle" x="958" y="372" fill="#0e7490">IRAN</text>
+
+  <!-- ALGÉRIE : du territoire algérien vers le Burkina -->
+  <path d="M 280 190 C 300 280, 350 360, 420 415" fill="none" stroke="#55558a" stroke-width="3" marker-end="url(#al)"/>
+
+  <!-- étiquettes de contenu -->
+  <g>
+    <rect class="tagbox" x="560" y="565" width="290" height="58" rx="6"/>
+    <text class="tagtitle" x="570" y="583" fill="#8f1d21">Russie — partenaire principal</text>
+    <text class="tagtxt" x="570" y="601">Africa Corps (Loumbila), hélicoptères Mi-24/17/26, Nordgold (Niou), Rosatom, dispositif médiatique (African Initiative).</text>
+  </g>
+  <g>
+    <rect class="tagbox" x="55" y="565" width="250" height="58" rx="6"/>
+    <text class="tagtitle" x="65" y="583" fill="#c46a10">Turquie — concurrent direct</text>
+    <text class="tagtxt" x="65" y="601">Drones Bayraktar TB2 (~12 appareils), Ordre de l'Étalon à Baykar (oct. 2023).</text>
+  </g>
+  <g>
+    <rect class="tagbox" x="325" y="565" width="220" height="58" rx="6"/>
+    <text class="tagtitle" x="335" y="583" fill="#8a6d1a">Chine — commerce</text>
+    <text class="tagtxt" x="335" y="601">Premier partenaire commercial, forum 2025, CADEPA en négociation.</text>
+  </g>
+  <g>
+    <rect class="tagbox" x="55" y="510" width="250" height="48" rx="6"/>
+    <text class="tagtitle" x="65" y="528" fill="#55558a">Algérie — rapprochement 2026</text>
+    <text class="tagtxt" x="65" y="546">Concertation régionale et sécuritaire avec Ouagadougou.</text>
+  </g>
+  <g>
+    <rect class="tagbox" x="590" y="340" width="180" height="48" rx="6"/>
+    <text class="tagtitle" x="600" y="358" fill="#0e7490">Iran — partenaire émergent</text>
+    <text class="tagtxt" x="600" y="376">Accords oct. 2023, ambassade, Téhéran nov. 2025.</text>
+  </g>
+</svg>
+<p class="note">Lecture : la pluralité des apports borne la capacité russe à rendre son influence durable et exclusive ; la flèche russe est la plus épaisse (partenaire le plus complet) mais pas la seule. Audience du dispositif médiatique russe demeurant modeste (~105 000 visites / 3 mois). Fond de carte simplifié : tracés indicatifs, sans valeur frontalière ; les flèches figurant la Russie, la Turquie, la Chine et l'Iran sont symboliques (ces États sont hors du cadre) et non des itinéraires. Sources : rapport, partie III (méthode Harvard) — GRIP 2026, ISS Africa 2026, Jeune Afrique 2025, Reuters/MINING.com 2025.</p>
+</div>
+</body>
+</html>

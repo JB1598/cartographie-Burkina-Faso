@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cartographie — Le modèle Burkina exporté</title>
+<style>
+:root{--bf:#0b7a3d;--ru:#8f1d21;--bg:#f7f5f0;--ink:#1f2430;--muted:#6b7280;--sea:#dfe9ec;--land:#efece4;--land2:#e6e1d4}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink);padding:40px 20px}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-size:1.4rem;text-align:center;margin-bottom:.3rem}
+.soustitre{text-align:center;color:var(--muted);font-style:italic;margin-bottom:24px;font-size:.95rem}
+.legend{display:flex;justify-content:center;gap:26px;margin-bottom:10px;font-size:.85rem;flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:7px}
+.lg{width:34px;height:0;border-top:3px solid var(--bf);display:inline-block}
+.lg.dash{border-top:3px dashed #666}
+svg{width:100%;height:auto;display:block;background:#fff;border:1px solid #ddd;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.country{fill:var(--land);stroke:#b8b2a4;stroke-width:1}
+.country.dim{fill:var(--land2)}
+.bf{fill:#cde9d7;stroke:var(--bf);stroke-width:2.5}
+.lbl{font:italic 13px Georgia,serif;fill:#5a5548;letter-spacing:.06em}
+.lbl.bflbl{font:bold 14px Georgia,serif;fill:var(--bf);font-style:normal}
+.city{font:11px Georgia,serif;fill:var(--ink)}
+.tagbox{fill:#fff;stroke:#ccc;stroke-width:1}
+.tagtitle{font:bold 12.5px Georgia,serif}
+.tagtxt{font:11px Georgia,serif;fill:#333}
+.note{margin:26px auto 0;font-size:.8rem;color:var(--muted);border-top:1px solid #ccc;padding-top:12px;max-width:1100px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Le modèle Burkina exporté — cartographie des circulations</h1>
+<p class="soustitre">Le Burkina Faso comme zone de projection du dispositif russe (Viginum) : export documentée vers le Niger et le Mali, horizons nigérian et international</p>
+<div class="legend"><span><i class="lg"></i>Transfert documenté</span><span><i class="lg dash"></i>Projection / horizon</span><span>Fond de carte simplifié, tracés indicatifs</span></div>
+<svg viewBox="0 0 1000 640" role="img" aria-label="Carte stylisée du Sahel : Burkina Faso au centre, Mali à l'ouest, Niger à l'est, Nigéria au sud-est">
+  <!-- mer/fond -->
+  <rect x="0" y="0" width="1000" height="640" fill="#faf8f3"/>
+  <!-- MALI -->
+  <polygon class="country" points="40,70 300,40 330,170 300,240 160,260 60,210 25,130"/>
+  <text class="lbl" x="140" y="150">MALI</text>
+  <!-- NIGER -->
+  <polygon class="country" points="480,150 520,40 700,15 900,90 880,230 700,270 560,235 500,195"/>
+  <text class="lbl" x="680" y="140">NIGER</text>
+  <!-- NIGERIA -->
+  <polygon class="country dim" points="540,320 565,470 625,560 770,600 855,540 880,420 815,300 700,282 600,292"/>
+  <text class="lbl" x="690" y="430">NIGÉRIA</text>
+  <!-- GHANA / TOGO-BENIN (indices) -->
+  <polygon class="country dim" points="230,320 300,300 305,430 235,435 205,370"/>
+  <polygon class="country dim" points="310,300 340,290 350,450 315,455 300,370"/>
+  <text class="lbl" x="230" y="385" font-size="10">GHANA</text>
+  <text class="lbl" x="312" y="405" font-size="10">BÉNIN</text>
+  <!-- BURKINA -->
+  <polygon class="bf" points="285,255 305,150 385,128 470,140 505,185 495,255 435,295 340,295 288,255"/>
+  <text class="lbl bflbl" x="345" y="230" >BURKINA FASO</text>
+  <circle cx="400" cy="258" r="4" fill="#1f2430"/>
+  <text class="city" x="412" y="262">Ouagadougou</text>
+
+  <defs>
+    <marker id="ag" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#0b7a3d"/></marker>
+    <marker id="agray" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#666"/></marker>
+  </defs>
+
+  <!-- flèche vers NIGER (documentée) -->
+  <line x1="470" y1="215" x2="640" y2="175" stroke="#0b7a3d" stroke-width="3" marker-end="url(#ag)"/>
+  <!-- flèche vers MALI (documentée) -->
+  <line x1="330" y1="230" x2="180" y2="200" stroke="#0b7a3d" stroke-width="3" marker-end="url(#ag)"/>
+  <!-- flèche vers NIGÉRIA (projection) -->
+  <line x1="490" y1="280" x2="640" y2="360" stroke="#666" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#agray)"/>
+  <!-- arc international (projection) -->
+  <path d="M 510 235 C 700 260, 850 330, 1000 400" fill="none" stroke="#666" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#agray)"/>
+
+  <!-- étiquettes -->
+  <g>
+    <rect class="tagbox" x="565" y="120" width="250" height="52" rx="6"/>
+    <text class="tagtitle" x="575" y="138" fill="#0b7a3d">Niger — mai 2024 (documenté)</text>
+    <text class="tagtxt" x="575" y="156">Association « Ensemble Main dans la Main Niger-Russie », mêmes canaux pro-AES (Viginum, 2025).</text>
+  </g>
+  <g>
+    <rect class="tagbox" x="60" y="292" width="245" height="52" rx="6"/>
+    <text class="tagtitle" x="70" y="310" fill="#0b7a3d">Mali — juillet 2024 (documenté)</text>
+    <text class="tagtxt" x="70" y="328">Média « Perspective Sahélienne », mêmes matrices narratives (Viginum, 2025).</text>
+  </g>
+  <g>
+    <rect class="tagbox" x="640" y="452" width="230" height="52" rx="6"/>
+    <text class="tagtitle" x="650" y="470" fill="#666">Nigéria — horizon</text>
+    <text class="tagtxt" x="650" y="488">Sphère anglophone du Sahel identifiée comme cible suivante du dispositif.</text>
+  </g>
+  <g>
+    <rect class="tagbox" x="715" y="585" width="275" height="48" rx="6"/>
+    <text class="tagtitle" x="725" y="603" fill="#666">Audiences internationales — projection</text>
+    <text class="tagtxt" x="725" y="621">Vidéos IA diffusées depuis le Burkina : faux putsch en France (9 déc. 2025, 12-23 M de vues).</text>
+  </g>
+</svg>
+<p class="note">Nuance d'attribution : la vidéo du faux putsch du 9 décembre 2025 a été produite par un lycéen burkinabè motivé par le gain, non par un agent russe ; l'écosystème pro-russe exploite et amplifie ces produits sans les commander. Flèches pleines = documenté ; pointillées = projeté. Fond de carte simplifié : les tracés sont indicatifs et ne valent pas délimitation frontalière. Sources : rapport, partie III (méthode Harvard) — Viginum/FCDO/SEAE 2025 ; Morand 2025 ; AFP Factuel 2025.</p>
+</div>
+</body>
+</html>
