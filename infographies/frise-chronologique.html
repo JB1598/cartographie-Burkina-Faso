@@ -5,16 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Frise chronologique — L'éviction de la France et l'offre russe (2021-2026)</title>
 <style>
-:root{--bf:#0b7a3d;--ru:#8f1d21;--bg:#f7f5f0;--ink:#1f2430;--muted:#6b7280}
+:root{--bf:#0b7a3d;--ru:#8f1d21;--bg:#f7f5f0;--ink:#1f2430;--muted:#6b7280;--grey:#9a9a9a}
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink);padding:40px 20px}
 .wrap{max-width:1000px;margin:0 auto}
 h1{font-size:1.5rem;text-align:center;margin-bottom:.3rem}
-.soustitre{text-align:center;color:var(--muted);font-style:italic;margin-bottom:36px;font-size:.95rem}
-.legend{display:flex;justify-content:center;gap:24px;margin-bottom:28px;font-size:.85rem}
+.soustitre{text-align:center;color:var(--muted);font-style:italic;margin-bottom:26px;font-size:.95rem}
+.legend{display:flex;justify-content:center;gap:24px;margin-bottom:10px;font-size:.85rem;flex-wrap:wrap}
 .legend span{display:flex;align-items:center;gap:7px}
 .dot{width:12px;height:12px;border-radius:50%;display:inline-block}
-.dot.bf{background:var(--bf)} .dot.ru{background:var(--ru)}
+.dot.bf{background:var(--bf)} .dot.ru{background:var(--ru)} .dot.gy{background:var(--grey)}
+.band{position:relative;max-width:740px;margin:0 auto 6px;height:26px;font-size:.72rem}
+.band .bar{position:absolute;top:10px;left:0;right:0;height:6px;background:#d9d5c9;border-radius:3px}
+.band .seg{position:absolute;top:10px;left:0;width:45%;height:6px;background:var(--bf);border-radius:3px 0 0 3px}
+.band .tick{position:absolute;top:2px;left:45%;height:22px;border-left:2px dashed var(--ink)}
+.band .b1{position:absolute;top:-4px;left:2%;color:var(--bf);font-weight:bold}
+.band .b2{position:absolute;top:-4px;left:48.5%;color:var(--muted)}
 .timeline{position:relative;margin-left:130px;margin-right:130px;padding:10px 0}
 .axis{position:absolute;left:0;right:0;top:50%;height:4px;background:var(--ink);border-radius:2px}
 .axis span{position:absolute;top:-26px;font-size:.8rem;color:var(--muted);transform:translateX(-50%)}
@@ -22,32 +28,38 @@ h1{font-size:1.5rem;text-align:center;margin-bottom:.3rem}
 .ev{position:absolute;width:220px;background:#fff;border:1px solid #ddd;border-top:3px solid var(--ink);border-radius:6px;padding:10px 12px;font-size:.78rem;line-height:1.35;box-shadow:0 2px 6px rgba(0,0,0,.08)}
 .ev .date{font-weight:bold;font-size:.72rem;text-transform:uppercase;letter-spacing:.03em}
 .ev.bf{border-top-color:var(--bf)} .ev.ru{border-top-color:var(--ru)}
+.ev.gy{border-top-color:var(--grey);background:#f7f7f4;color:#4a4a4a}
 .ev.bf{left:-254px} .ev.ru{left:34px}
 .ev::after{content:'';position:absolute;top:50%;width:14px;height:2px;background:var(--ink)}
 .ev.bf::after{right:-14px} .ev.ru::after{left:-14px}
 .ev .pin{position:absolute;top:calc(50% - 5px);width:10px;height:10px;border-radius:50%;background:var(--ink)}
 .ev.bf .pin{right:-38px} .ev.ru .pin{left:-38px}
-@media(max-width:760px){.timeline{margin:0}.ev{position:relative;left:auto!important;width:100%;margin:10px 0}.ev::after,.pin{display:none}.axis{display:none}.ev{border-left:4px solid var(--ink)}.ev.bf{border-left-color:var(--bf)}.ev.ru{border-left-color:var(--ru)}}
+@media(max-width:760px){.timeline{margin:0}.ev{position:relative;left:auto!important;width:100%;margin:10px 0}.ev::after,.pin{display:none}.axis{display:none}.ev{border-left:4px solid var(--ink)}.ev.bf{border-left-color:var(--bf)}.ev.ru{border-left-color:var(--ru)}.ev.gy{border-left-color:var(--grey)}.band{display:none}}
 .note{max-width:1000px;margin:30px auto 0;font-size:.8rem;color:var(--muted);border-top:1px solid #ccc;padding-top:12px}
 </style>
 </head>
 <body>
 <div class="wrap">
 <h1>L'éviction de la France et l'offre russe au Burkina Faso</h1>
-<p class="soustitre">Frise chronologique 2021-2026 — les décisions burkinabè précèdent ou accompagnent les jalons russos, elles ne les suivent pas</p>
-<div class="legend"><span><i class="dot bf"></i>Décisions burkinabè</span><span><i class="dot ru"></i>Offres et jalons russes</span></div>
-<div class="timeline" style="height:620px">
+<p class="soustitre">Frise chronologique 2021-2026 — l'argument d'antériorité des décisions burkinabè tient jusqu'à mi-2023, date à laquelle apparaissent les premiers jalons russes bilatéraux</p>
+<div class="legend"><span><i class="dot bf"></i>Décisions burkinabè</span><span><i class="dot ru"></i>Jalons russes bilatéraux</span><span><i class="dot gy"></i>Jalons russes antérieurs (nuancent l'antériorité)</span></div>
+<div class="band"><span class="b1">sans jalon russe bilatéral documenté</span><div class="seg"></div><div class="tick"></div><span class="b2">premiers jalons russes bilatéraux (juillet 2023)</span><div class="bar"></div></div>
+<div class="timeline" style="height:760px">
   <div class="axis"><span class="a2021">2021</span><span class="a2022">2022</span><span class="a2023">2023</span><span class="a2024">2024</span><span class="a2025">2025</span><span class="a2026">2026</span></div>
-  <div class="ev bf" style="top:2%"><span class="pin"></span><div class="date">Nov. 2021</div>Blocage d'un convoi de Barkhane : la défiance s'exprime avant tout dispositif russe identifié.</div>
-  <div class="ev bf" style="top:16%"><span class="pin"></span><div class="date">Sept.-oct. 2022</div>Deux coups d'État. Drapeaux russes dans les manifestations ; discours souverainiste d'Ibrahim Traoré.</div>
-  <div class="ev ru" style="top:28%"><span class="pin"></span><div class="date">2021-2023</div>Russie déjà présente dans les pays limitrophes (Mali, RCA) ; contacts COSI/Wagner dès 2022.</div>
-  <div class="ev bf" style="top:40%"><span class="pin"></span><div class="date">Janv. 2023</div>Dénonciation de l'accord Sabre ; retrait des forces spéciales françaises effectif en février 2023.</div>
-  <div class="ev bf" style="top:52%"><span class="pin"></span><div class="date">Déc. 2023</div>Arrestation de quatre agents français accusés d'espionnage (libérés déc. 2024, médiation marocaine). Décision burkinabè, sans implication russe établie.</div>
-  <div class="ev ru" style="top:64%"><span class="pin"></span><div class="date">Déc. 2023 - Janv. 2024</div>Réouverture de l'ambassade de Russie (28 déc.), Maison russe (janv.), arrivée d'Africa Corps (24 janv.), base de Loumbila.</div>
-  <div class="ev ru" style="top:76%"><span class="pin"></span><div class="date">2025</div>Permis minier Nordgold (Niou, avril), accord Rosatom (juin), hélicoptères Mi-24/Mi-17/Mi-26 réceptionnés.</div>
-  <div class="ev bf" style="top:88%"><span class="pin"></span><div class="date">26 juin 2026</div>Rupture complète des relations diplomatiques avec la France, après les expulsions de diplomates (2025).</div>
+  <div class="ev bf" style="top:2%"><span class="pin"></span><div class="date">Nov. 2021</div>Blocage d'un convoi de Barkhane : la défiance s'exprime avant tout dispositif russe bilatéral identifié.</div>
+  <div class="ev gy" style="top:9%"><span class="pin"></span><div class="date">2021-2023</div>Russie déjà présente dans les pays limitrophes (Mali, RCA) ; contacts avec l'écosystème Wagner/Prigojine dès 2022.</div>
+  <div class="ev bf" style="top:16%"><span class="pin"></span><div class="date">Sept.-oct. 2022</div>Deux coups d'État ; discours souverainiste d'Ibrahim Traoré.</div>
+  <div class="ev bf" style="top:23%"><span class="pin"></span><div class="date">Janv. 2023</div>Dénonciation de l'accord Sabre ; retrait des forces spéciales françaises effectif en février 2023.</div>
+  <div class="ev gy" style="top:30%"><span class="pin"></span><div class="date">29 juil. 2023</div>Traoré déclare publiquement vouloir une centrale nucléaire civile avec Moscou : premier jalon russe bilatéral.</div>
+  <div class="ev gy" style="top:37%"><span class="pin"></span><div class="date">Sept. 2023</div>Délégation du vice-ministre russe de la Défense, Ievkourov, reçue à Ouagadougou.</div>
+  <div class="ev bf" style="top:44%"><span class="pin"></span><div class="date">Déc. 2023</div>Arrestation de quatre agents français accusés d'espionnage (libérés déc. 2024, médiation marocaine). Décision burkinabè, sans implication russe établie.</div>
+  <div class="ev ru" style="top:53%"><span class="pin"></span><div class="date">Déc. 2023 - Janv. 2024</div>Réouverture de l'ambassade de Russie (28 déc.), Maison russe (janv.), arrivée d'Africa Corps (24 janv.), base de Loumbila.</div>
+  <div class="ev bf" style="top:62%"><span class="pin"></span><div class="date">16-18 avr. 2024</div>Trois diplomates français déclarés persona non grata (dont deux conseillers politiques) ; déclaration du Quai d'Orsay le 18 avril.</div>
+  <div class="ev ru" style="top:71%"><span class="pin"></span><div class="date">2025</div>Permis minier Nordgold (Niou, 24 avril), accord Rosatom (19 juin), hélicoptères Mi-24/Mi-17/Mi-26 réceptionnés (le Burkina exploite déjà des Mi-17 et Mi-24P d'origine russe depuis 2017).</div>
+  <div class="ev bf" style="top:81%"><span class="pin"></span><div class="date">26 juin 2026</div>Rupture complète des relations diplomatiques avec la France.</div>
+  <div class="ev ru" style="top:89%"><span class="pin"></span><div class="date">Août-oct. 2026</div>Lavrov annonce (non signé à ce jour) un mémorandum de coopération sécuritaire Russie-CEDEAO ; sommet de Moscou (28-29 oct.).</div>
 </div>
-<p class="note">Lecture : chaque décision majeure de l'éviction de la France est prise et annoncée par Ouagadougou ; les jalons russes s'insèrent dans une trajectoire burkinabè déjà engagée. Sources : rapport, partie III (méthode Harvard).</p>
+<p class="note">Lecture : les décisions majeures d'éviction de la France sont prises et annoncées par Ouagadougou ; l'argument d'antériorité est toutefois plus faible qu'une lecture centrée sur Africa Corps ne le suggère : dès juillet-septembre 2023, des jalons russes bilatéraux (nucléaire civil, délégation Ievkourov) précèdent l'affaire des quatre agents (déc. 2023). Sources : rapport, partie III (méthode Harvard).</p>
 </div>
 </body>
 </html>
